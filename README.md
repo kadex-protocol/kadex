@@ -108,7 +108,7 @@ The oracle program turns the pool's reserves into one official price: a 30-minut
 
 ## Live on Solana devnet
 
-Deployed on 12 Oct 2026. The tokens are devnet test tokens.
+The tokens are devnet test tokens.
 
 | What | Address |
 |---|---|
