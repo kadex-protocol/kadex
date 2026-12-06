@@ -24,7 +24,7 @@ export type BlogPost = {
   cta: { label: string; href: string };
 };
 
-const DEVNET_APP = "https://web-devnet-production.up.railway.app";
+const DEVNET_APP = "https://kadex.kc1t.com";
 const explorer = (address: string) => `https://explorer.solana.com/address/${address}?cluster=devnet`;
 
 export const POSTS: BlogPost[] = [

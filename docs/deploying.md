@@ -208,7 +208,8 @@ service:
 | market | `npm run typecheck` | `node scripts/devnet-market.mjs swing 0.06 3600 30 1` | `KADEX_MARKET_KEYPAIR` |
 
 - **web** is https://web-production-6940ad.up.railway.app and **web-devnet**
-  is https://web-devnet-production.up.railway.app. They are the same code
+  was https://web-devnet-production.up.railway.app (no longer
+  served as of 2026-12-06: use the product domain). They are the same code
   and, since 2026-10-13, the same variables, so both serve devnet. The
   product domain https://kadex.kc1t.com is attached to **web**: upload both
   after a change. The sample market now runs only locally.

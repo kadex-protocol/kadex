@@ -3,7 +3,7 @@
   <h1>Kadex</h1>
   <p><strong>Perpetual futures on an index of tokenized graded trading cards, on Solana.</strong></p>
   <p>
-    <a href="https://web-devnet-production.up.railway.app"><strong>Live app</strong></a>
+    <a href="https://kadex.kc1t.com"><strong>Live app</strong></a>
     &nbsp;·&nbsp;
     <a href="https://kadex-deck-production.up.railway.app"><strong>Pitch deck</strong></a>
     &nbsp;·&nbsp;
@@ -21,6 +21,12 @@
 <p align="center">
   <img src="docs/media/kadex-demo-v11.gif" alt="Animated Kadex product demo" width="760" />
 </p>
+
+## Built during the Perps and Prediction Markets hackathon (Dec 6–8, 2026)
+
+**Collection hedge.** Someone who owns graded cards connects a wallet and Kadex reads the cards in it, shows how much of the collection follows the index, suggests a short that covers it (with margin, monthly cost and liquidation price) and fills the ticket, so protecting the collection is one more tap. A scenario panel shows the collection, the cover and the two together if the index falls or rises 10% or 20%.
+
+Everything from commit `5c37449` onward on branch `hackathon/hedge`. The programs did not change. Details, formulas and the demo: [docs/hackathon-hedge.md](docs/hackathon-hedge.md). What existed before (the vault, oracle, perp and pool programs, deployed to devnet on 12 Oct 2026 for Colosseum) is described below.
 
 ## What it is
 
@@ -117,7 +123,7 @@ Deployed on 12 Oct 2026. The tokens are devnet test tokens.
 | CLP pool | [`Fp2cJu1yguxGUWM1c4f8HHZJivPtH7vEHYZ9wW4hHECN`](https://explorer.solana.com/address/Fp2cJu1yguxGUWM1c4f8HHZJivPtH7vEHYZ9wW4hHECN?cluster=devnet) |
 | Perp market | [`4Z3vkbxEYsGKBJBZJZ4xaEkjnzCEBYmwgo5aLmujB6o1`](https://explorer.solana.com/address/4Z3vkbxEYsGKBJBZJZ4xaEkjnzCEBYmwgo5aLmujB6o1?cluster=devnet) |
 
-Try it: open the [live app](https://web-devnet-production.up.railway.app), connect a wallet or pick the built-in demo wallet, and the faucet sends test SOL and `kdUSD`. Every account, parameter and test card is listed in [docs/devnet.md](docs/devnet.md). The raw record is [`deployments/devnet.json`](deployments/devnet.json).
+Try it: open the [live app](https://kadex.kc1t.com), connect a wallet or pick the built-in demo wallet, and the faucet sends test SOL and `kdUSD`. Every account, parameter and test card is listed in [docs/devnet.md](docs/devnet.md). The raw record is [`deployments/devnet.json`](deployments/devnet.json).
 
 ## Quick start
 

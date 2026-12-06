@@ -189,6 +189,7 @@ Dated notes written during the build. They record decisions and reasoning. Where
 | [implementation-plan.md](implementation-plan.md) | How the code is split, where it deviates from the original spec, and the test strategy. |
 | [demo-script.md](demo-script.md) | Shot list and narration for the recorded demo on the devnet site. |
 | [submission.md](submission.md) | The hackathon submission text: problem, how Kadex works, what is built, known limits. |
+| [hackathon-hedge.md](hackathon-hedge.md) | The collection hedge built for the Perps and Prediction Markets hackathon (6–8 Dec 2026): what changed, the formulas, the demo. |
 | [naming.md](naming.md) | Product naming notes. Kept by its author and outside the routing graph. |
 
 The folder also holds `media/` (images used by the repository README) and a draw.io file kept next to these documents.

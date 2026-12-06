@@ -4,7 +4,7 @@
 
 `apps/web` is a Next.js 15 app (App Router, React 19) with hand-written CSS. It reads accounts over RPC from the browser, builds transactions with `@kadex/sdk`, and asks the connected wallet to sign. Server-side API routes cover what the browser should not do itself: the faucet, the price history and the Collector Crypt calls.
 
-Hosted build wired to devnet: https://web-devnet-production.up.railway.app
+Hosted build wired to devnet: https://kadex.kc1t.com
 
 ## Routes
 

@@ -2,7 +2,7 @@
 
 > [Docs](README.md) › Team working notes › Demo script · Up: [Docs index](README.md) · Related: [Devnet](devnet.md), [Flows](flows.md), [Submission](submission.md)
 
-**Runtime:** 2 minutes 50 seconds. Record the devnet site, https://web-devnet-production.up.railway.app, in a private window so the wallet starts empty. Every action below is a real transaction on Solana devnet with test tokens.
+**Runtime:** 2 minutes 50 seconds. Record the devnet site, https://kadex.kc1t.com, in a private window so the wallet starts empty. Every action below is a real transaction on Solana devnet with test tokens.
 
 Before recording: the wallet used on camera needs test copies of cards (`node scripts/devnet.mjs cards <wallet>`, then upload `web-devnet` again). The price moves on its own, slowly: a position opened at the start shows a visible profit or loss by the Portfolio shot.
 

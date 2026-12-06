@@ -41,7 +41,7 @@ flowchart TD
 
 | What | Where |
 |---|---|
-| Live app, wired to devnet | https://web-devnet-production.up.railway.app |
+| Live app, wired to devnet | https://kadex.kc1t.com |
 | Product domain, the same devnet build | https://kadex.kc1t.com |
 | Pitch deck | https://kadex-deck-production.up.railway.app |
 | Repository | https://github.com/kadex-protocol/Kadex |
@@ -61,7 +61,7 @@ flowchart LR
   E --> H["Withdraw<br/>both assets come back"]
 ```
 
-1. Open https://web-devnet-production.up.railway.app.
+1. Open https://kadex.kc1t.com.
 2. Connect a wallet set to devnet. Any wallet that implements the Wallet Standard is offered. The wallet picker also offers a built-in demo wallet that needs no extension.
 3. On connect, the faucet sends a small amount of test SOL and 1,000 `kdUSD` to a wallet that has none.
 4. **Trade.** On the home page pick Long or Short, type a size and read the margin, the fee and the liquidation price. Open the position. It appears in the account panel and in Portfolio, and can be closed from there.
