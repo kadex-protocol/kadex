@@ -31,6 +31,7 @@
     "test:services": "tsc -b packages/types packages/sdk && node --test tests/node-config.test.mjs",
     "test:history": "tsc -b packages/types packages/sdk && node --test tests/history.test.mjs tests/activity.test.mjs",
     "test:raydium": "tsc -b packages/types packages/oracle && node --test tests/raydium.test.mjs",
+    "test:hedge": "node --test tests/hedge-exposure.test.mjs",
     "test:parity": "tsc -b packages/types packages/sdk && node --test tests/parity.test.mjs",
     "web": "npm run dev --workspace apps/web",
     "web:build": "npm run build --workspace apps/web",
