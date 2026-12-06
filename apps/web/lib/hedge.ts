@@ -35,11 +35,19 @@ export function suggestHedge(
     spread.shortMonthly > 0 && monthlyRate > 0n
       ? (limits.maxMonthlyCost * WAD) / monthlyRate
       : inventory;
+  // The market turns reduce-only once open interest reaches this share of the
+  // cap, which can bind before the free capacity does. Stay strictly below it,
+  // as quote() requires, or the suggestion is a size the market refuses.
+  const { cap } = snapshot.capacity;
+  const openInterest = snapshot.market.oiLong + snapshot.market.oiShort;
+  const reduceOnlyCeiling = cap > 0n ? (cap * snapshot.pool.params.reduceOnlyUtilization - 1n) / WAD : 0n;
+  const reduceOnlyRoom = cap > 0n ? (reduceOnlyCeiling > openInterest ? reduceOnlyCeiling - openInterest : 0n) : snapshot.capacity.free;
+  const marketRoom = reduceOnlyRoom < snapshot.capacity.free ? reduceOnlyRoom : snapshot.capacity.free;
   const candidates: { value: bigint; bound: HedgeBound }[] = [
     { value: inventory, bound: "inventory" },
     { value: limits.maxNotional, bound: "maximum notional" },
     { value: monthlyCostCap, bound: "maximum monthly cost" },
-    { value: snapshot.capacity.free, bound: "market capacity" },
+    { value: marketRoom, bound: "market capacity" },
   ];
   const binding = candidates.reduce((smallest, candidate) =>
     candidate.value < smallest.value ? candidate : smallest,
