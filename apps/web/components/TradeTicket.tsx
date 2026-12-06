@@ -1,7 +1,7 @@
 "use client";
 
 
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import type { Side } from "@kadex/types";
 import { useWallet } from "@/lib/wallet";
 import { formatAmount, parseAmount } from "@/lib/amount";
@@ -71,6 +71,12 @@ export function TradeTicket({ snapshot, onOpened }: { snapshot: MarketSnapshot; 
     ? `Needs ${fmtUsd(cost, 2)} ${USD_LABEL} for margin and fee; this wallet has ${fmtUsd(balances.usdc, 2)}.`
     : q.problem;
 
+  const fillCover = useCallback((collectionValue: bigint, percent: number) => {
+    setReceipt(null);
+    setAmount(formatAmount(collectionValue));
+    setCoverPct(percent);
+  }, []);
+
   const submit = async () => {
     if (!publicKey || invalid || balances === null) return;
     setSending(true);
@@ -125,14 +131,14 @@ export function TradeTicket({ snapshot, onOpened }: { snapshot: MarketSnapshot; 
           </i>
           <span>
             <b>{hedge ? "Cover" : "Short"}</b>
-            <em>{hedge ? "A short sized on your stock" : "Profit if the index falls"}</em>
+            <em>{hedge ? "A short sized on your cards" : "Profit if the index falls"}</em>
           </span>
         </button>
       </div>
 
       <div className="token-input big">
         <div className="ti-top">
-          <span>{hedge ? "Inventory value" : "Order size"}</span>
+          <span>{hedge ? "Collection value" : "Order size"}</span>
           <span>Balance {connected && balances ? fmtUsd(balances.usdc, 2) : "-"}</span>
         </div>
         <div className="ti-row">
@@ -140,7 +146,7 @@ export function TradeTicket({ snapshot, onOpened }: { snapshot: MarketSnapshot; 
             inputMode="decimal"
             autoComplete="off"
             placeholder="0.00"
-            aria-label={hedge ? `Inventory value in ${USD_LABEL}` : `Position size in ${USD_LABEL}`}
+            aria-label={hedge ? `Collection value in ${USD_LABEL}` : `Position size in ${USD_LABEL}`}
             value={amount}
             onChange={(e) => { setReceipt(null); setAmount(e.target.value.replace(/[^0-9.,]/g, "")); }}
           />
@@ -160,12 +166,12 @@ export function TradeTicket({ snapshot, onOpened }: { snapshot: MarketSnapshot; 
 
       {hedge && (
         <label className="field">
-          <span>Cover · {coverPct}% of inventory</span>
+          <span>Cover · {coverPct}% of the collection</span>
           <input
             type="range"
-            min={10}
+            min={1}
             max={100}
-            step={5}
+            step={1}
             value={coverPct}
             onChange={(e) => { setReceipt(null); setCoverPct(Number(e.target.value)); }}
             style={{ padding: 0, border: "none", background: "transparent", accentColor: "var(--ink)" }}
@@ -177,11 +183,8 @@ export function TradeTicket({ snapshot, onOpened }: { snapshot: MarketSnapshot; 
         <HedgeSuggestion
           snapshot={snapshot}
           owner={publicKey}
-          onFill={(size) => {
-            setReceipt(null);
-            setCoverPct(100);
-            setAmount(formatAmount(size));
-          }}
+          coverNotional={notional}
+          onFill={fillCover}
         />
       )}
 
