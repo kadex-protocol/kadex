@@ -14,6 +14,7 @@
     <img alt="Anchor 1.2" src="https://img.shields.io/badge/Anchor-1.2-2B2D42?style=flat-square" />
     <img alt="185 Rust tests" src="https://img.shields.io/badge/Rust%20tests-185-blue?style=flat-square" />
     <img alt="78 validator tests" src="https://img.shields.io/badge/validator%20tests-78-blue?style=flat-square" />
+    <img alt="Colosseum 2026" src="https://img.shields.io/badge/Colosseum-2026-black?style=flat-square" />
   </p>
 </div>
 
@@ -25,7 +26,7 @@
 
 **Collection hedge.** Someone who owns graded cards connects a wallet and Kadex reads the cards in it, shows how much of the collection follows the index, suggests a short that covers it (with margin, monthly cost and liquidation price) and fills the ticket, so protecting the collection is one more tap. A scenario panel shows the collection, the cover and the two together if the index falls or rises 10% or 20%.
 
-Everything from commit `5c37449` onward on branch `hackathon/hedge`. The programs did not change. Details, formulas and the demo: [docs/hackathon-hedge.md](docs/hackathon-hedge.md). What existed before (the vault, oracle, perp and pool programs) is described below.
+Everything from commit `5c37449` onward on branch `hackathon/hedge`. The programs did not change. Details, formulas and the demo: [docs/hackathon-hedge.md](docs/hackathon-hedge.md). What existed before (the vault, oracle, perp and pool programs, built for Colosseum) is described below.
 
 ## What it is
 
@@ -209,4 +210,4 @@ The documents form a graph with one entry point, [docs/README.md](docs/README.md
 | Deborah Pavanelli Colicchio | Web3 developer | [@eudehh](https://github.com/eudehh) |
 | Pedro Henrique | Backend dev | [@opedrooz](https://github.com/opedrooz) |
 
-Kadex runs on Solana devnet with test tokens. It is not affiliated with Collector Crypt or any grading company, and card images belong to their owners.
+Built for Colosseum 2026. Kadex runs on Solana devnet with test tokens. It is not affiliated with Collector Crypt or any grading company, and card images belong to their owners.

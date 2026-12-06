@@ -12,7 +12,7 @@ Kadex already had the instrument, a short on the card index, and a "Hedge" mode 
 
 ## What changed
 
-| Before | Now |
+| Before (Colosseum build) | Now |
 |---|---|
 | The suggestion appeared only after typing a maximum notional **and** a maximum monthly cost | Both limits are optional, folded under "Limits". The suggestion appears as soon as the wallet's cards are read |
 | Every card counted as fully covered by the index | Cards in the index basket count in full; cards outside it count at 50%, a stated rule, because their price can move away from the index (basis risk) |
