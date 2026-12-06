@@ -12,7 +12,7 @@ Kadex already had the instrument, a short on the card index, and a "Hedge" mode 
 
 ## What changed
 
-| Before (Colosseum build) | Now |
+| Before | Now |
 |---|---|
 | The suggestion appeared only after typing a maximum notional **and** a maximum monthly cost | Both limits are optional, folded under "Limits". The suggestion appears as soon as the wallet's cards are read |
 | Every card counted as fully covered by the index | Cards in the index basket count in full; cards outside it count at 50%, a stated rule, because their price can move away from the index (basis risk) |
@@ -20,7 +20,7 @@ Kadex already had the instrument, a short on the card index, and a "Hedge" mode 
 | No view of the outcome | "If the card index moves" shows the collection, the cover and the two together for −20%, −10%, +10% and +20%, next to the result with no cover |
 | The suggestion could propose a size the market then refused ("would push the market into reduce-only") | The suggestion stays below the reduce-only threshold as well as the free capacity |
 
-No program changed. The programs passed the 6 October audit and the cover is the existing `perp` short.
+No program changed. The programs passed their audit and the cover is the existing `perp` short.
 
 ## The numbers
 
